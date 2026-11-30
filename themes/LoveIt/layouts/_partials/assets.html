@@ -1,0 +1,314 @@
+{{- $params := .Scratch.Get "params" -}}
+{{- $cdn := .Scratch.Get "cdn" | default dict -}}
+{{- $fingerprint := .Scratch.Get "fingerprint" -}}
+{{- $this := .Scratch.Get "this" -}}
+{{- $config := $this.config | default dict -}}
+
+{{- /* State written while rendering content; see function/id.html. */ -}}
+{{- /* The "this" keys are still read for site overrides of the shortcodes. */ -}}
+{{- $contentAssets := .Store.Get "contentAssets" | default dict -}}
+{{- with .Store.Get "contentData" -}}
+    {{- $config = dict "data" . | merge $config -}}
+{{- end -}}
+{{- $typeitMap := merge (.Store.Get "contentTypeit" | default dict) ($this.typeitMap | default dict) -}}
+{{- $styleArr := slice -}}
+{{- range .Store.Get "contentStyle" | default dict -}}
+    {{- $styleArr = $styleArr | append . -}}
+{{- end -}}
+{{- with $this.styleArr -}}
+    {{- $styleArr = $styleArr | append . -}}
+{{- end -}}
+{{- $scriptArr := slice -}}
+{{- range .Store.Get "contentScript" | default dict -}}
+    {{- $scriptArr = $scriptArr | append . -}}
+{{- end -}}
+{{- with $this.scriptArr -}}
+    {{- $scriptArr = $scriptArr | append . -}}
+{{- end -}}
+
+{{- /* Search */ -}}
+{{- if .Site.Params.search | and .Site.Params.search.enable -}}
+    {{- $search := .Site.Params.search -}}
+    {{- $config = dict "maxResultLength" $search.maxResultLength "snippetLength" $search.snippetLength "highlightTag" $search.highlightTag "noResultsFound" (T "noResultsFound") | dict "search" | merge $config -}}
+    {{- if eq $search.type "lunr" -}}
+        {{- with .Site.Home.OutputFormats.Get "json" -}}
+            {{- $config = dict "type" "lunr" "lunrIndexURL" .RelPermalink | dict "search" | merge $config -}}
+        {{- end -}}
+        {{- $source := $cdn.lunrJS | default "lib/lunr/lunr.min.js" -}}
+        {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+        {{- if T "lunrLanguageLib" -}}
+            {{- $config = T "lunrLanguageCode" | dict "lunrLanguageCode" | dict "search" | merge $config -}}
+            {{- with T "lunrSegmentitLib" -}}
+                {{- $config = dict "lunrSegmentitURL" (resources.Get .).RelPermalink | dict "search" | merge $config -}}
+            {{- end -}}
+            {{- dict "Source" "lib/lunr/lunr.stemmer.support.js" "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+            {{- if eq (T "lunrLanguageCode") "ja" -}}
+                {{- dict "Source" "lib/lunr/lunr.TinySegmenter.js" "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+            {{- end -}}
+            {{- dict "Source" (T "lunrLanguageLib") "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+        {{- end -}}
+    {{- else if eq $search.type "algolia" -}}
+        {{- $source := $cdn.algoliasearchJS | default "lib/algoliasearch/lite/browser.umd.js" -}}
+        {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+        {{- $config = dict "type" "algolia" "algoliaIndex" $search.algolia.index "algoliaAppID" $search.algolia.appID "algoliaSearchKey" $search.algolia.searchKey | dict "search" | merge $config -}}
+    {{- else if eq $search.type "fuse" -}}
+        {{- with .Site.Home.OutputFormats.Get "json" -}}
+            {{- $config = dict "type" "fuse" "fuseIndexURL" .RelPermalink | dict "search" | merge $config -}}
+        {{- end -}}
+        {{- /* Fuse.js >= 7.3.0 ships only ES modules, so it is imported on the first search. */ -}}
+        {{- /* Published as .js: module scripts need a JavaScript MIME type, which not every host maps for .mjs. */ -}}
+        {{- $fuseURL := $cdn.fuseJS -}}
+        {{- if not $fuseURL -}}
+            {{- $resource := resources.Get "lib/fuse/fuse.min.mjs" | resources.Copy "lib/fuse/fuse.min.js" -}}
+            {{- with $fingerprint -}}
+                {{- $resource = $resource | fingerprint . -}}
+            {{- end -}}
+            {{- $fuseURL = $resource.RelPermalink -}}
+        {{- end -}}
+        {{- $config = dict "fuseURL" $fuseURL | dict "search" | merge $config -}}
+        {{- with $search.fuse -}}
+            {{- $config = dict "fuseOpts" (dict "isCaseSensitive" .isCaseSensitive "minMatchCharLength" .minMatchCharLength "findAllMatches" .findAllMatches "location" .location "threshold" .threshold "distance" .distance "ignoreLocation" .ignoreLocation) | dict "search" | merge $config -}}
+        {{- end -}}
+    {{- else if eq $search.type "pagefind" -}}
+        {{- $basePath := "/_pagefind/" -}}
+        {{- with $search.pagefind -}}
+            {{- $basePath = .basePath | default "/_pagefind/" -}}
+        {{- end -}}
+        {{- $basePath = printf "%s/" (strings.TrimSuffix "/" (strings.TrimPrefix "/" $basePath)) | relURL -}}
+        {{- $config = dict "type" "pagefind" "pagefindBasePath" $basePath "pagefindBaseURL" (urls.Parse .Site.BaseURL).Path | dict "search" | merge $config -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* twemoji */ -}}
+{{- if $params.twemoji -}}
+    {{- $source := $cdn.twemojiJS | default "lib/twemoji/twemoji.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $config = dict "twemoji" true | merge $config -}}
+{{- end -}}
+
+{{- /* lightgallery */ -}}
+{{- if $params.lightgallery -}}
+    {{- $source := $cdn.lightgalleryCSS | default "lib/lightgallery/css/lightgallery-bundle.min.css" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+    {{- if not $cdn.lightgalleryCSS -}}
+        {{- (resources.Get "lib/lightgallery/images/loading.gif").Publish -}}
+    {{- end -}}
+    {{- $source := $cdn.lightgalleryJS | default "lib/lightgallery/lightgallery.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $source := $cdn.lightgalleryThumbnailJS | default "lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $source := $cdn.lightgalleryZoomJS | default "lib/lightgallery/plugins/zoom/lg-zoom.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $config = dict "lightgallery" true | merge $config -}}
+{{- end -}}
+
+{{- /* Sharer.js */ -}}
+{{- if $params.share.enable -}}
+    {{- $source := $cdn.sharerJS | default "lib/sharer/sharer.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+{{- end -}}
+
+{{- /* TypeIt */ -}}
+{{- with $typeitMap -}}
+    {{- $typeit := $.Site.Params.typeit -}}
+    {{- $source := $cdn.typeitJS | default "lib/typeit/index.umd.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" $.Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $config = dict "speed" $typeit.speed "cursorSpeed" $typeit.cursorSpeed "cursorChar" $typeit.cursorChar "duration" $typeit.duration "data" . | dict "typeit" | merge $config -}}
+{{- end -}}
+
+{{- /* KaTeX */ -}}
+{{- $math := $params.math -}}
+{{- if eq $math true -}}
+    {{- $math = .Site.Params.page.math | default dict -}}
+{{- else if eq $math false -}}
+    {{- $math = dict "enable" false -}}
+{{- end -}}
+{{- if $math.enable -}}
+    {{- $source := $cdn.katexCSS | default "lib/katex/katex.min.css" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+    {{- if not $cdn.katexCSS -}}
+        {{- range resources.Match "lib/katex/fonts/*" -}}
+            {{- .Publish -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $source := $cdn.katexJS | default "lib/katex/katex.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $source := $cdn.katexAutoRenderJS | default "lib/katex/contrib/auto-render.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- if $math.copyTex -}}
+        {{- $source := $cdn.katexCopyTexJS | default "lib/katex/contrib/copy-tex.min.js" -}}
+        {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- end -}}
+    {{- if $math.mhchem -}}
+        {{- $source := $cdn.katexMhchemJS | default "lib/katex/contrib/mhchem.min.js" -}}
+        {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- end -}}
+    {{- $delimiters := slice (dict "left" "$$" "right" "$$" "display" true) (dict "left" "\\[" "right" "\\]" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{equation}" "right" "\\end{equation}" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{equation*}" "right" "\\end{equation*}" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{align}" "right" "\\end{align}" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{align*}" "right" "\\end{align*}" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{alignat}" "right" "\\end{alignat}" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{alignat*}" "right" "\\end{alignat*}" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{gather}" "right" "\\end{gather}" "display" true) -}}
+    {{- $delimiters = $delimiters | append (dict "left" "\\begin{CD}" "right" "\\end{CD}" "display" true) -}}
+    {{- if and $math.blockLeftDelimiter $math.blockRightDelimiter -}}
+        {{- $delimiters = $delimiters | append (dict "left" $math.blockLeftDelimiter "right" $math.blockRightDelimiter "display" true) -}}
+    {{- end -}}
+    {{- $delimiters = $delimiters | append (dict "left" "$" "right" "$" "display" false) (dict "left" "\\(" "right" "\\)" "display" false) -}}
+    {{- if and $math.inlineLeftDelimiter $math.inlineRightDelimiter -}}
+        {{- $delimiters = $delimiters | append (dict "left" $math.inlineLeftDelimiter "right" $math.inlineRightDelimiter "display" false) -}}
+    {{- end -}}
+    {{- $config = dict "strict" false "delimiters" $delimiters | dict "math" | merge $config -}}
+{{- else if .Store.Get "hasMath" -}}
+    {{- $source := $cdn.katexCSS | default "lib/katex/katex.min.css" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+    {{- if not $cdn.katexCSS -}}
+        {{- range resources.Match "lib/katex/fonts/*" -}}
+            {{- .Publish -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* mermaid */ -}}
+{{- $securityLevel := "strict" -}}
+{{- $value := .Site.Params.security.mermaidSecurityLevel -}}
+{{- $type := printf "%T" $value -}}
+{{- $known := eq $type "<nil>" -}}
+{{- if eq $type "string" -}}
+    {{- $known = in (slice "" "strict" "loose") $value -}}
+    {{- if eq $value "loose" -}}
+        {{- $securityLevel = "loose" -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $known -}}
+    {{- warnf "Unknown params.security.mermaidSecurityLevel \"%v\". \"strict\" will be used instead.\n" $value -}}
+    {{- warnf "未知的 params.security.mermaidSecurityLevel \"%v\". 将使用 \"strict\".\n" $value -}}
+{{- end -}}
+{{- /* Renderer of the diagrams: "pele" (default) or "mermaid", from the site or front matter. */ -}}
+{{- $renderer := "pele" -}}
+{{- $value = "" -}}
+{{- if reflect.IsMap $params.mermaid -}}
+    {{- $value = $params.mermaid.renderer -}}
+{{- end -}}
+{{- $type = printf "%T" $value -}}
+{{- $known = eq $type "<nil>" -}}
+{{- if eq $type "string" -}}
+    {{- $known = in (slice "" "pele" "mermaid") $value -}}
+    {{- if eq $value "mermaid" -}}
+        {{- $renderer = "mermaid" -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $known -}}
+    {{- warnf "Unknown params.page.mermaid.renderer \"%v\". \"pele\" will be used instead.\n" $value -}}
+    {{- warnf "未知的 params.page.mermaid.renderer \"%v\". 将使用 \"pele\".\n" $value -}}
+{{- end -}}
+{{- if or $contentAssets.mermaid $this.mermaid -}}
+    {{- if eq $renderer "mermaid" -}}
+        {{- $source := $cdn.mermaidJS | default "lib/mermaid/mermaid.min.js" -}}
+        {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+        {{- $config = dict "renderer" "mermaid" "securityLevel" $securityLevel | dict "mermaid" | merge $config -}}
+    {{- else -}}
+        {{- if eq $securityLevel "loose" -}}
+            {{- warnidf "loveit-mermaid-loose-pele"
+                "LoveIt: params.security.mermaidSecurityLevel \"loose\" has no effect with the Pele renderer, which has no HTML labels or click callbacks. Set params.page.mermaid.renderer = \"mermaid\" to keep them.\nLoveIt: Pele 渲染器不支持 HTML 标签和点击回调, params.security.mermaidSecurityLevel \"loose\" 不会生效. 设置 params.page.mermaid.renderer = \"mermaid\" 以继续使用它们.\n"
+            -}}
+        {{- end -}}
+        {{- $source := $cdn.peleJS | default "lib/pele/pele.global.js" -}}
+        {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+        {{- /* A script served from the site (any local path, as plugin/script.html resolves it) is deployed */ -}}
+        {{- /* with the license notices of the bundled copy (Pele's MIT and the Lucide icon's ISC). */ -}}
+        {{- if not (strings.HasPrefix $source "<script") -}}
+            {{- if not (urls.Parse $source).Host -}}
+                {{- (resources.Get "lib/pele/LICENSE").Publish -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $zoom := dict "zoomIn" (T "zoomIn") "zoomOut" (T "zoomOut") "reset" (T "resetZoom") -}}
+        {{- $config = dict "renderer" "pele" "zoomLabels" $zoom | dict "mermaid" | merge $config -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* ECharts */ -}}
+{{- if or $contentAssets.echarts $this.echarts -}}
+    {{- $source := $cdn.echartsJS | default "lib/echarts/echarts.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $lightTheme := resources.Get "lib/echarts/theme/light.yml" | transform.Unmarshal -}}
+    {{- $darkTheme := resources.Get "lib/echarts/theme/dark.yml" | transform.Unmarshal -}}
+    {{- $config = dict "lightTheme" $lightTheme "darkTheme" $darkTheme | dict "echarts" | merge $config -}}
+{{- end -}}
+
+{{- /* Mapbox GL */ -}}
+{{- if or $contentAssets.mapbox $this.mapbox -}}
+    {{- $source := $cdn.mapboxGLCSS | default "lib/mapbox-gl/mapbox-gl.min.css" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+    {{- $source := $cdn.mapboxGLJS | default "lib/mapbox-gl/mapbox-gl.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- dict "Source" "lib/mapbox-gl/mapbox-gl-language.js" "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $config = dict "accessToken" $params.mapbox.accessToken | dict "mapbox" | merge $config -}}
+{{- end -}}
+
+{{- /* Music */ -}}
+{{- if or $contentAssets.music $this.music -}}
+    {{- /* APlayer */ -}}
+    {{- $source := $cdn.aplayerCSS | default "lib/aplayer/APlayer.min.css" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+    {{- $options := dict "targetPath" "lib/aplayer/dark.min.css" "outputStyle" "compressed" "enableSourceMap" true -}}
+    {{- dict "Source" "lib/aplayer/dark.scss" "ToCSS" $options "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+    {{- /* To fix https://github.com/dillonzq/LoveIt/issues/869 */ -}}
+    {{- /* Local file from https://github.com/DIYgod/APlayer/pull/777, no CDN */ -}}
+    {{- $source := "lib/aplayer/APlayer.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+
+    {{- /* MetingJS */ -}}
+    {{- $source := $cdn.metingJS | default "lib/meting/Meting.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+{{- end -}}
+
+{{- /* Cookie Consent */ -}}
+{{- if .Site.Params.cookieconsent | and .Site.Params.cookieconsent.enable -}}
+    {{- $source := $cdn.cookieconsentCSS | default "lib/cookieconsent/cookieconsent.min.css" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+    {{- $source := $cdn.cookieconsentJS | default "lib/cookieconsent/cookieconsent.min.js" -}}
+    {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $cookieconsentConfig := dict "popup" (dict "background" "#1aa3ff") "button" (dict "background" "#f0f0f0") | dict "theme" "edgeless" "palette" -}}
+    {{- $cookieconsentConfig = .Site.Params.cookieconsent | merge $cookieconsentConfig -}}
+    {{- $cookieconsentConfig = dict "message" ($cookieconsentConfig.content.message | default (T "cookieconsentMessage")) "dismiss" ($cookieconsentConfig.content.dismiss | default (T "cookieconsentDismiss")) "link" ($cookieconsentConfig.content.link | default (T "cookieconsentLink")) | dict "content" | merge $cookieconsentConfig -}}
+    {{- $config = $cookieconsentConfig | dict "cookieconsent" | merge $config -}}
+{{- end -}}
+
+{{- range $params.library.css -}}
+    {{- dict "Source" . "Fingerprint" $fingerprint | dict "Scratch" $.Scratch "Data" | partial "scratch/style.html" -}}
+{{- end -}}
+
+{{- range $params.library.js -}}
+    {{- dict "Source" . "Fingerprint" $fingerprint | dict "Scratch" $.Scratch "Data" | partial "scratch/script.html" -}}
+{{- end -}}
+
+{{- with $styleArr -}}
+    {{- $content := delimit . "" -}}
+    {{- $path := substr (md5 $content) 0 6 | printf "css/%v" -}}
+    {{- $options := printf "%v.min.css" $path | dict "targetPath" | merge (dict "outputStyle" "compressed") -}}
+    {{- dict "Content" $content "Path" (printf "%v.scss" $path) "ToCSS" $options | dict "Scratch" $.Scratch "Data" | partial "scratch/style.html" -}}
+{{- end -}}
+
+{{- /* Config script. It also registers the DOMContentLoaded handler of the theme script here, */ -}}
+{{- /* before the handlers of later classic scripts; see the end of assets/js/theme.js. */ -}}
+{{- $start := `if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;` -}}
+{{- printf "window.config=%s;%s" ($config | jsonify) $start | dict "Content" | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+
+{{- /* Theme script: the core and the feature modules (assets/js/features) in one module script. */ -}}
+{{- dict "Source" "js/theme.js" "JSBuild" true "Module" true "Minify" true "TargetPath" "js/theme.js" "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+
+{{- with $scriptArr -}}
+    {{- delimit . "\n" | dict "Content" | dict "Scratch" $.Scratch "Data" | partial "scratch/script.html" -}}
+{{- end -}}
+
+{{- range (.Scratch.Get "this").style -}}
+    {{- partial "plugin/style.html" . -}}
+{{- end -}}
+
+{{- range (.Scratch.Get "this").script -}}
+    {{- partial "plugin/script.html" . -}}
+{{- end -}}
+
+{{- partial "plugin/analytics.html" . -}}

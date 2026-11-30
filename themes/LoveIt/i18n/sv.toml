@@ -1,0 +1,278 @@
+# Translations for Swedish
+# Översättning till svenska
+# https://gohugo.io/content-management/multilingual/#translation-of-strings
+
+# === baseof ===
+[skipToContent]
+other = "Hoppa till huvudinnehållet"
+
+[backToTop]
+other = "Till toppen"
+
+[viewComments]
+other = "Visa kommentarer"
+# === baseof ===
+
+# === Post ===
+[posts]
+other = "Inlägg"
+# === Post ===
+
+# === Taxonomy ===
+[allSome]
+other = "Alla {{ .Some }}"
+
+[tag]
+other = "Tag"
+
+[tags]
+other = "Taggar"
+
+[category]
+other = "Kategori"
+
+[categories]
+other = "Kategorier"
+# === Taxonomy ===
+
+# === Pagination ===
+[more]
+other = "Mer"
+# === Pagination ===
+
+# === partials/header.html ===
+[selectLanguage]
+other = "Välj språk"
+
+[switchTheme]
+other = "Byt tema"
+
+[themeAuto]
+other = "Automatiskt"
+
+[themeLight]
+other = "Ljust"
+
+[themeDark]
+other = "Mörkt"
+
+[menu]
+other = "Meny"
+# === partials/header.html ===
+
+# === partials/footer.html ===
+[poweredBySome]
+other = "Drivs av {{ .Hugo }} | Tema – {{ .Theme }}"
+# === partials/footer.html ===
+
+# === partials/comment.html ===
+[valineLang]
+other = "sv"
+
+[valinePlaceholder]
+other = "Din kommentar …"
+
+[facebookLanguageCode]
+other = "sv_SE"
+
+[giscusLang]
+other = "sv"
+
+[walineLang]
+other = "en"
+
+[mastodonPrompt]
+other = "Svara på {{ .Post }} från ett Mastodon-konto eller ett annat Fediverse-konto för att kommentera."
+
+[mastodonPost]
+other = "det här inlägget"
+
+[mastodonLoading]
+other = "Läser in kommentarer…"
+
+[mastodonEmpty]
+other = "Inga kommentarer än."
+
+[mastodonError]
+other = "Kommentarerna kunde inte läsas in."
+
+[mastodonSensitive]
+other = "Känsligt innehåll"
+
+[mastodonAttachment]
+other = "Bilaga"
+# === partials/comment.html ===
+
+# === partials/assets.html ===
+[search]
+other = "Sök"
+
+[searchPlaceholder]
+other = "Sök i titlar eller innehåll …"
+
+[clear]
+other = "Rensa"
+
+[cancel]
+other = "Avbryt"
+
+[noResultsFound]
+other = "Inga resultat hittades"
+
+[searchResults]
+other = "Sökresultat"
+
+[searchSlashShortcut]
+other = "Tryck på / för att öppna sökningen"
+
+[lunrLanguageCode]
+other = "sv"
+
+[copyToClipboard]
+other = "Kopiera till urklipp"
+
+[codeLineNumbers]
+other = "Radnummer"
+
+[codeWrap]
+other = "Radbrytning"
+
+[cookieconsentMessage]
+other = "Denna webbplats använder cookies för att förbättra din upplevelse."
+
+[cookieconsentDismiss]
+other = "Jag förstår!"
+
+[cookieconsentLink]
+other = "Läs mer"
+
+[zoomIn]
+other = "Zooma in"
+
+[zoomOut]
+other = "Zooma ut"
+
+[resetZoom]
+other = "Återställ zoom"
+# === partials/assets.html ===
+
+# === partials/plugin/share.html ===
+[shareOn]
+other = "Dela på"
+# === partials/plugin/share.html ===
+
+# === posts/single.html ===
+[contents]
+other = "Innehåll"
+
+[publishedOnDate]
+other = "publicerad {{ .Date }}"
+
+[includedInCategories]
+other = "i kategorin {{ .Categories }}"
+
+[wordCount]
+one = "Ett ord"
+other = "{{ .Count }} ord"
+
+[readingTime]
+one = "En minut"
+other = "{{ .Count }} minuter"
+
+[views]
+other = "visningar"
+
+[author]
+other = "Författare"
+
+[updatedOnDate]
+other = "Uppdaterad {{ .Date }}"
+
+[readMarkdown]
+other = "Läs Markdown"
+
+[back]
+other = "Tillbaka"
+
+[home]
+other = "Hem"
+
+[pages]
+other = "Sidor"
+
+[readMore]
+other = "Läs mer"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
+# === posts/single.html ===
+
+# === 404.html ===
+[pageNotFound]
+other = "Sidan kunde inte hittas"
+
+[pageNotFoundText]
+other = "Sidan du söker finns inte. Beklagar."
+# === 404.html ===
+
+# === shortcodes/admonition.html ===
+[note]
+other = "Notering"
+
+[abstract]
+other = "Sammanfattning"
+
+[info]
+other = "Info"
+
+[todo]
+other = "Att göra"
+
+[tip]
+other = "Tips"
+
+[success]
+other = "Lyckades"
+
+[question]
+other = "Fråga"
+
+[warning]
+other = "Varning"
+
+[failure]
+other = "Misslyckades"
+
+[danger]
+other = "Fara"
+
+[bug]
+other = "Bug"
+
+[example]
+other = "Exempel"
+
+[quote]
+other = "Citat"
+# === shortcodes/admonition.html ===
+
+# === shortcodes/version.html ===
+[new]
+other = "NY"
+
+[changed]
+other = "ÄNDRAD"
+
+[deleted]
+other = "BORTTAGEN"
+
+[deprecated]
+other = "FÖRÅLDRAD"
+# === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Markerad"
+
+[taskUnchecked]
+other = "Inte markerad"

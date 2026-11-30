@@ -1,0 +1,281 @@
+# Translations for Italian
+# Traduzioni per l'italiano
+# https://gohugo.io/content-management/multilingual/#translation-of-strings
+
+# === baseof ==
+[skipToContent]
+other = "Vai al contenuto principale"
+
+[backToTop]
+other = "Torna all'inizio"
+
+[viewComments]
+other = "Vedi commenti"
+# === baseof ==
+
+# === Post ===
+[posts]
+other = "Articoli"
+# === Post ===
+
+# === Taxonomy ===
+[allSome]
+other = "Tutti {{ .Some }}"
+
+[tag]
+other = "Etichetta"
+
+[tags]
+other = "Etichette"
+
+[category]
+other = "Categoria"
+
+[categories]
+other = "Categorie"
+# === Taxonomy ===
+
+# === Pagination ===
+[more]
+other = "Più"
+# === Pagination ===
+
+# === partials/header.html ===
+[selectLanguage]
+other = "Scegliere la lingua"
+
+[switchTheme]
+other = "Cambiare il tema"
+
+[themeAuto]
+other = "Automatico"
+
+[themeLight]
+other = "Chiaro"
+
+[themeDark]
+other = "Scuro"
+
+[menu]
+other = "Menu"
+# === partials/header.html ===
+
+# === partials/footer.html ===
+[poweredBySome]
+other = "Realizzato da {{ .Hugo }} | Tema - {{ .Theme }}"
+# === partials/footer.html ===
+
+# === partials/comment.html ===
+[valineLang]
+other = "en"
+
+[valinePlaceholder]
+other = "Il tuo commento ..."
+
+[facebookLanguageCode]
+other = "it"
+
+[giscusLang]
+other = "it"
+
+[walineLang]
+other = "it"
+
+[mastodonPrompt]
+other = "Rispondi a {{ .Post }} da un account Mastodon o di un altro server del Fediverso per commentare."
+
+[mastodonPost]
+other = "questo post"
+
+[mastodonLoading]
+other = "Caricamento dei commenti…"
+
+[mastodonEmpty]
+other = "Ancora nessun commento."
+
+[mastodonError]
+other = "Impossibile caricare i commenti."
+
+[mastodonSensitive]
+other = "Contenuto sensibile"
+
+[mastodonAttachment]
+other = "Allegato"
+# === partials/comment.html ===
+
+# === partials/assets.html ===
+[search]
+other = "Cerca"
+
+[searchPlaceholder]
+other = "Cerca il titolo o il contenuto dell'articolo ..."
+
+[clear]
+other = "Chiaro"
+
+[cancel]
+other = "Annulla"
+
+[noResultsFound]
+other = "Nessun risultato trovato"
+
+[searchResults]
+other = "Risultati della ricerca"
+
+[searchSlashShortcut]
+other = "Premi / per aprire la ricerca"
+
+[lunrLanguageCode]
+other = "it"
+
+[lunrLanguageLib]
+other = "lib/lunr/lunr.it.js"
+
+[copyToClipboard]
+other = "Copia negli appunti"
+
+[codeLineNumbers]
+other = "Numeri di riga"
+
+[codeWrap]
+other = "A capo automatico"
+
+[cookieconsentMessage]
+other = "Questo sito Web utilizza i Cookies per migliorare la tua esperienza."
+
+[cookieconsentDismiss]
+other = "Essere d'accordo"
+
+[cookieconsentLink]
+other = "Per saperne di più"
+
+[zoomIn]
+other = "Ingrandisci"
+
+[zoomOut]
+other = "Riduci"
+
+[resetZoom]
+other = "Reimposta zoom"
+# === partials/assets.html ===
+
+# === partials/plugin/share.html ===
+[shareOn]
+other = "Condividi su"
+# === partials/plugin/share.html ===
+
+# === posts/single.html ===
+[contents]
+other = "Contenuti"
+
+[publishedOnDate]
+other = "pubblicato su {{ .Date }}"
+
+[includedInCategories]
+other = "incluso in {{ .Categories }}"
+
+[wordCount]
+one = "Una parola"
+other = "{{ .Count }} parole"
+
+[readingTime]
+one = "Un minuto"
+other = "{{ .Count }} minuti"
+
+[views]
+other = "visualizzazioni"
+
+[author]
+other = "Autore"
+
+[updatedOnDate]
+other = "Aggiornato il {{ .Date }}"
+
+[readMarkdown]
+other = "Leggi Markdown"
+
+[back]
+other = "Indietro"
+
+[home]
+other = "Home"
+
+[pages]
+other = "Pagine"
+
+[readMore]
+other = "Leggi di più"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
+# === posts/single.html ===
+
+# === 404.html ===
+[pageNotFound]
+other = "Pagina non trovata"
+
+[pageNotFoundText]
+other = "Mi spiace, la pagina cercata non esiste."
+# === 404.html ===
+
+# === shortcodes/admonition.html ===
+[note]
+other = "Note"
+
+[abstract]
+other = "Sommario"
+
+[info]
+other = "Info"
+
+[todo]
+other = "Da fare"
+
+[tip]
+other = "Suggerimenti"
+
+[success]
+other = "Successo"
+
+[question]
+other = "Domande"
+
+[warning]
+other = "Avvertimento"
+
+[failure]
+other = "Fallimento"
+
+[danger]
+other = "Pericolo"
+
+[bug]
+other = "Bug"
+
+[example]
+other = "Esempio"
+
+[quote]
+other = "Citazione"
+# === shortcodes/admonition.html ===
+
+# === shortcodes/version.html ===
+[new]
+other = "NUOVO"
+
+[changed]
+other = "CAMBIATO"
+
+[deleted]
+other = "CANCELLATO"
+
+[deprecated]
+other = "DEPRECATO"
+# === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Selezionato"
+
+[taskUnchecked]
+other = "Non selezionato"

@@ -1,0 +1,278 @@
+# Translations for Serbian
+# Превод на Српски
+# https://gohugo.io/content-management/multilingual/#translation-of-strings
+
+# === baseof ==
+[skipToContent]
+other = "Пређи на главни садржај"
+
+[backToTop]
+other = "Назад на Врх"
+
+[viewComments]
+other = "Погледај Коментаре"
+# === baseof ==
+
+# === Post ===
+[posts]
+other = "Постови"
+# === Post ===
+
+# === Taxonomy ===
+[allSome]
+other = "Све {{ .Some }}"
+
+[tag]
+other = "Таг"
+
+[tags]
+other = "Тагови"
+
+[category]
+other = "Категорија"
+
+[categories]
+other = "Категорије"
+# === Taxonomy ===
+
+# === Pagination ===
+[more]
+other = "Више"
+# === Pagination ===
+
+# === partials/header.html ===
+[selectLanguage]
+other = "Изабери Језик"
+
+[switchTheme]
+other = "Промени Тему"
+
+[themeAuto]
+other = "Аутоматски"
+
+[themeLight]
+other = "Светла"
+
+[themeDark]
+other = "Тамна"
+
+[menu]
+other = "Мени"
+# === partials/header.html ===
+
+# === partials/footer.html ===
+[poweredBySome]
+other = "Покреће {{ .Hugo }} | Тема - {{ .Theme }}"
+# === partials/footer.html ===
+
+# === partials/comment.html ===
+[valineLang]
+other = "en"
+
+[valinePlaceholder]
+other = "Ваш коментар ..."
+
+[facebookLanguageCode]
+other = "sr_RS"
+
+[giscusLang]
+other = "en"
+
+[walineLang]
+other = "en"
+
+[mastodonPrompt]
+other = "Одговорите на {{ .Post }} са Mastodon налога или другог налога на Федиверсу да бисте коментарисали."
+
+[mastodonPost]
+other = "ову објаву"
+
+[mastodonLoading]
+other = "Учитавање коментара…"
+
+[mastodonEmpty]
+other = "Још нема коментара."
+
+[mastodonError]
+other = "Коментари не могу да се учитају."
+
+[mastodonSensitive]
+other = "Осетљив садржај"
+
+[mastodonAttachment]
+other = "Прилог"
+# === partials/comment.html ===
+
+# === partials/assets.html ===
+[search]
+other = "Претрага"
+
+[searchPlaceholder]
+other = "Претражи наслове или садржај..."
+
+[clear]
+other = "Очисти"
+
+[cancel]
+other = "Поништи"
+
+[noResultsFound]
+other = "Без резултата"
+
+[searchResults]
+other = "Резултати претраге"
+
+[searchSlashShortcut]
+other = "Отвори претрагу тастером /"
+
+[lunrLanguageCode]
+other = "sr"
+
+[copyToClipboard]
+other = "Копирај на радну таблу"
+
+[codeLineNumbers]
+other = "Бројеви редова"
+
+[codeWrap]
+other = "Прелом редова"
+
+[cookieconsentMessage]
+other = "Ова веб локација користи Cookies да би побољшала ваше искуство."
+
+[cookieconsentDismiss]
+other = "Договорити се"
+
+[cookieconsentLink]
+other = "Сазнајте више"
+
+[zoomIn]
+other = "Увећај"
+
+[zoomOut]
+other = "Умањи"
+
+[resetZoom]
+other = "Поништи увећање"
+# === partials/assets.html ===
+
+# === partials/plugin/share.html ===
+[shareOn]
+other = "Подели на"
+# === partials/plugin/share.html ===
+
+# === posts/single.html ===
+[contents]
+other = "Садржаји"
+
+[publishedOnDate]
+other = "објављено {{ .Date }}"
+
+[includedInCategories]
+other = "укључено {{ .Categories }}"
+
+[wordCount]
+one = "Једна реч"
+other = "{{ .Count }} речи"
+
+[readingTime]
+one = "Један минут"
+other = "{{ .Count }} минута"
+
+[views]
+other = "прегледа"
+
+[author]
+other = "Аутор"
+
+[updatedOnDate]
+other = "Ажурирано {{ .Date }}"
+
+[readMarkdown]
+other = "Читај Markdown"
+
+[back]
+other = "Назад"
+
+[home]
+other = "Почетна"
+
+[pages]
+other = "Странице"
+
+[readMore]
+other = "Прочитај више"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
+# === posts/single.html ===
+
+# === 404.html ===
+[pageNotFound]
+other = "Страница није пронађена"
+
+[pageNotFoundText]
+other = "Страница коју тражите не постоји. Жао нам је."
+# === 404.html ===
+
+# === shortcodes/admonition.html ===
+[note]
+other = "Напомена"
+
+[abstract]
+other = "Сажетак"
+
+[info]
+other = "Инфо"
+
+[todo]
+other = "Задатак"
+
+[tip]
+other = "Савет"
+
+[success]
+other = "Успех"
+
+[question]
+other = "Питање"
+
+[warning]
+other = "Упозорење"
+
+[failure]
+other = "Неуспех"
+
+[danger]
+other = "Опасност"
+
+[bug]
+other = "Грешка"
+
+[example]
+other = "Пример"
+
+[quote]
+other = "Цитат"
+# === shortcodes/admonition.html ===
+
+# === shortcodes/version.html ===
+[new]
+other = "НОВО"
+
+[changed]
+other = "ПРОМЕЊЕНО"
+
+[deleted]
+other = "ОБРИСАНО"
+
+[deprecated]
+other = "ЗАСТАРЕЛО"
+# === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Означено"
+
+[taskUnchecked]
+other = "Није означено"

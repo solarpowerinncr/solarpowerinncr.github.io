@@ -1,0 +1,278 @@
+# Translations for Catalan
+# Traducció al Català
+# https://gohugo.io/content-management/multilingual/#translation-of-strings
+
+# === baseof ==
+[skipToContent]
+other = "Salta al contingut principal"
+
+[backToTop]
+other = "Torna a L'inici"
+
+[viewComments]
+other = "Visualitza Comentaris"
+# === baseof ==
+
+# === Post ===
+[posts]
+other = "Publicacions"
+# === Post ===
+
+# === Taxonomy ===
+[allSome]
+other = "Tot {{ .Some }}"
+
+[tag]
+other = "Etiqueta"
+
+[tags]
+other = "Etiquetes"
+
+[category]
+other = "Categoria"
+
+[categories]
+other = "Categories"
+# === Taxonomy ===
+
+# === Pagination ===
+[more]
+other = "Més"
+# === Pagination ===
+
+# === partials/header.html ===
+[selectLanguage]
+other = "Escolliu L'idioma"
+
+[switchTheme]
+other = "Canvia Tema"
+
+[themeAuto]
+other = "Automàtic"
+
+[themeLight]
+other = "Clar"
+
+[themeDark]
+other = "Fosc"
+
+[menu]
+other = "Menú"
+# === partials/header.html ===
+
+# === partials/footer.html ===
+[poweredBySome]
+other = "Impulsat per {{ .Hugo }} | Tema - {{ .Theme }}"
+# === partials/footer.html ===
+
+# === partials/comment.html ===
+[valineLang]
+other = "en"
+
+[valinePlaceholder]
+other = "El teu comentari ..."
+
+[facebookLanguageCode]
+other = "ca_ES"
+
+[giscusLang]
+other = "en"
+
+[walineLang]
+other = "en"
+
+[mastodonPrompt]
+other = "Respon a {{ .Post }} des d’un compte de Mastodon o d’un altre servidor del Fedivers per comentar."
+
+[mastodonPost]
+other = "aquesta publicació"
+
+[mastodonLoading]
+other = "S’estan carregant els comentaris…"
+
+[mastodonEmpty]
+other = "Encara no hi ha comentaris."
+
+[mastodonError]
+other = "No s’han pogut carregar els comentaris."
+
+[mastodonSensitive]
+other = "Contingut sensible"
+
+[mastodonAttachment]
+other = "Fitxer adjunt"
+# === partials/comment.html ===
+
+# === partials/assets.html ===
+[search]
+other = "Buscar"
+
+[searchPlaceholder]
+other = "Buscar títols o continguts..."
+
+[clear]
+other = "Esborra"
+
+[cancel]
+other = "Cancel·lar"
+
+[noResultsFound]
+other = "Sense resultats"
+
+[searchResults]
+other = "Resultats de la cerca"
+
+[searchSlashShortcut]
+other = "Prem / per obrir la cerca"
+
+[lunrLanguageCode]
+other = "ca"
+
+[copyToClipboard]
+other = "Copiar al portapapers"
+
+[codeLineNumbers]
+other = "Números de línia"
+
+[codeWrap]
+other = "Ajust de línia"
+
+[cookieconsentMessage]
+other = "Aquest lloc web utilitza cookies per millorar la teva experiència."
+
+[cookieconsentDismiss]
+other = "Entenc!"
+
+[cookieconsentLink]
+other = "Més informació"
+
+[zoomIn]
+other = "Amplia"
+
+[zoomOut]
+other = "Redueix"
+
+[resetZoom]
+other = "Restableix el zoom"
+# === partials/assets.html ===
+
+# === partials/plugin/share.html ===
+[shareOn]
+other = "Comparteix a"
+# === partials/plugin/share.html ===
+
+# === posts/single.html ===
+[contents]
+other = "Continguts"
+
+[publishedOnDate]
+other = "publicat el {{ .Date }}"
+
+[includedInCategories]
+other = "inclòs en {{ .Categories }}"
+
+[wordCount]
+one = "Una paraula"
+other = "{{ .Count }} paraules"
+
+[readingTime]
+one = "Un minut"
+other = "{{ .Count }} minuts"
+
+[views]
+other = "vistes"
+
+[author]
+other = "Autor"
+
+[updatedOnDate]
+other = "Actualitzat el {{ .Date }}"
+
+[readMarkdown]
+other = "Llegeix Markdown"
+
+[back]
+other = "Tornar"
+
+[home]
+other = "Inici"
+
+[pages]
+other = "Pàgines"
+
+[readMore]
+other = "Llegeix Més"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
+# === posts/single.html ===
+
+# === 404.html ===
+[pageNotFound]
+other = "Pàgina no trobada"
+
+[pageNotFoundText]
+other = "La pàgina que estàs buscant no existeix. Ho sento."
+# === 404.html ===
+
+# === shortcodes/admonition.html ===
+[note]
+other = "Nota"
+
+[abstract]
+other = "Resum"
+
+[info]
+other = "Informació"
+
+[todo]
+other = "Pendent"
+
+[tip]
+other = "Consell"
+
+[success]
+other = "Èxit"
+
+[question]
+other = "Pregunta"
+
+[warning]
+other = "Advertència"
+
+[failure]
+other = "Fracàs"
+
+[danger]
+other = "Perill"
+
+[bug]
+other = "Microbi"
+
+[example]
+other = "Exemple"
+
+[quote]
+other = "Citar"
+# === shortcodes/admonition.html ===
+
+# === shortcodes/version.html ===
+[new]
+other = "NOVA"
+
+[changed]
+other = "CANVIAT"
+
+[deleted]
+other = "SUPRIMIT"
+
+[deprecated]
+other = "OBSOLET"
+# === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Marcat"
+
+[taskUnchecked]
+other = "No marcat"

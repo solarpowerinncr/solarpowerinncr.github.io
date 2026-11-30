@@ -1,0 +1,40 @@
+enableGitInfo = false
+
+[params.cdn]
+data = ""
+[params.cookieconsent]
+enable = false
+[params.analytics.google]
+id = ""
+[params.page]
+hiddenFromSearch = true
+[params.page.comment]
+enable = false
+[params.page.math]
+enable = true
+inlineLeftDelimiter = "(("
+inlineRightDelimiter = "))"
+[params.search.algolia]
+appID = "test"
+searchKey = "test"
+index = "posts"
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [["\\[", "\\]"], ["$$", "$$"]]
+inline = [["\\(", "\\)"]]
+
+# Right-to-left fixture. Hugo < 0.158 ignores `direction`; the theme then infers RTL from the language code.
+[languages.ar]
+weight = 3
+title = "LoveIt RTL"
+direction = "rtl"
+
+# Site code options opposite to the defaults, for the code block toggle tests.
+[languages.ar.params.page.code]
+lineNos = false
+wrap = true
+
+# A remote thumbnail exercises the string branch of the home JSON-LD image helper.
+[languages.ar.params.seo]
+thumbnailUrl = "https://cdn.example.com/thumbnail.png"
